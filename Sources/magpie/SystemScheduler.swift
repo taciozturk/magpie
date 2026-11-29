@@ -5,13 +5,23 @@
 //  Created by Taci Öztürk on 29.11.2026.
 //
 
+public protocol SystemName: Hashable, Sendable {
+    var label: String { get }
+}
+
+extension SystemName {
+    public var label: String {
+        String(describing: self)
+    }
+}
 
 public typealias SystemFn = (World, Float) -> Void
 
 public struct System {
-    let name: String
-    let run: (World, Float) -> Void
-    var lastRunTick: UInt64 = 0
+    package let id: AnyHashable
+    package let name: String
+    package let run: (World, Float) -> Void
+    package var lastRunTick: UInt64 = 0
 }
 
 public class Scheduler {
@@ -23,17 +33,10 @@ public class Scheduler {
         })
     }
 
-    public func add(_ name: String, _ run: @escaping SystemFn) {
-		let s = System(name: name, run: run)
-
-        for i in systems.indices {
-            if systems[i].name == s.name {
-                systems[i] = s
-            } else {
-                systems.append(s)
-            }
-        }
-
+    public func add<N: SystemName>(_ name: N, _ run: @escaping SystemFn) {
+		let id = AnyHashable(name)
+        precondition(!systems.contains { $0.id == id }, "system added twice: \(name.label)")
+        systems.append(System(id: id, name: name.label, run: run))
     }
 
     public func run(_ world: World, _ dt: Float) {
