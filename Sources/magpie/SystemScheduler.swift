@@ -24,13 +24,14 @@ public struct System {
     package var lastRunTick: UInt64 = 0
 }
 
-public class Scheduler {
-    var systems = ContiguousArray<System>()
+public final class Scheduler {
+    private(set) var systems = ContiguousArray<System>()
 
-    public func has(_ system: System) -> Bool {
-        return systems.contains(where: { s in
-            return system.name == s.name
-        })
+    public init() {}
+
+    public func has<N: SystemName>(_ name: N) -> Bool {
+        let id = AnyHashable(name)
+        return systems.contains { $0.id == id }
     }
 
     public func add<N: SystemName>(_ name: N, _ run: @escaping SystemFn) {
