@@ -54,7 +54,7 @@ public final class ComponentStore<T: Component>: AnyComponentStore {
         entities.append(entity)
     }
 
-    package func has(_ entity: Entity) -> Bool {
+    public func has(_ entity: Entity) -> Bool {
         if entity.id >= sparse.count {
             return false
         }
@@ -64,7 +64,7 @@ public final class ComponentStore<T: Component>: AnyComponentStore {
         return slot != INVALID_SLOT && entities[slot] == entity
     }
 
-    package func get(_ entity: Entity) -> T? {
+    public func get(_ entity: Entity) -> T? {
         guard has(entity) else { return nil }
 
         return components[Int(sparse[Int(entity.id)])]
@@ -76,7 +76,7 @@ public final class ComponentStore<T: Component>: AnyComponentStore {
     }
 
     // mutate the component in place while calling from world
-    package func modify(_ entity: Entity, _ body: (inout T) -> Void) {
+    public func modify(_ entity: Entity, _ body: (inout T) -> Void) {
         guard has(entity) else { return }
         let slot = Int(sparse[Int(entity.id)])
         changed[slot] = clock.now

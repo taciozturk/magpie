@@ -14,6 +14,8 @@ public final class World {
     package var lastRun: UInt64 = 0
     package var tick: UInt64 = 0 // framecounter
 
+    public let events = EventBus()
+
     private init(_ seed: UInt64) {
 		rng = Rng(seed: seed)
     }
@@ -25,18 +27,6 @@ public final class World {
     public func spawn() -> Entity {
         let e = entities.create()
         return e
-    }
-
-    private func despawn(entity: Entity) {
-        if isAlive(entity) {
-            for store in stores.values {
-                if store.has(entity) {
-                    store.remove(entity)
-                }
-            }
-        }
-
-        _ = entities.destroy(entity)
     }
 
     public func isAlive(_ entity: Entity) -> Bool {
@@ -87,6 +77,18 @@ public final class World {
 
     private func addComponent<C: Component>(_ entity: Entity, _ component: C) {
         store(of: C.self).add(entity, component)
+    }
+
+    private func despawn(entity: Entity) {
+        if isAlive(entity) {
+            for store in stores.values {
+                if store.has(entity) {
+                    store.remove(entity)
+                }
+            }
+        }
+
+        _ = entities.destroy(entity)
     }
 
 }

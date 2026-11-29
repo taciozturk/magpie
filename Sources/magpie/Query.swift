@@ -25,7 +25,7 @@ public enum Query {
         )
     }
 
-    public static func iterate<each W: Component, each O: Component, each A: Component, each C: Component>(
+    package static func iterate<each W: Component, each O: Component, each A: Component, each C: Component>(
         _ since: UInt64,
         _ body: (Entity, repeat each W) -> Void,
         with: repeat ComponentStore<each W>,

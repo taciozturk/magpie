@@ -17,7 +17,7 @@ extension SystemName {
 
 public typealias SystemFn = (World, Float) -> Void
 
-public struct System {
+package struct System {
     package let id: AnyHashable
     package let name: String
     package let run: (World, Float) -> Void
@@ -51,6 +51,7 @@ public final class Scheduler {
         }
 
         world.lastRun = 0
+        world.events.clear()
         world.tick += 1
     }
 }

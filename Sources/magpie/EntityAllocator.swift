@@ -8,6 +8,11 @@
 public struct Entity: Equatable, Hashable, Codable {
     public let id: UInt32
     public let generation: UInt32
+
+    package init(id: UInt32, generation: UInt32) {
+        self.id = id
+        self.generation = generation
+    }
 }
 
 

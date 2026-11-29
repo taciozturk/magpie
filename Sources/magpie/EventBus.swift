@@ -11,7 +11,7 @@ package protocol AnyEventQueue: AnyObject {
     func reset()
 }
 
-public final class EventQueue<T: Event>: AnyEventQueue {
+package final class EventQueue<T: Event>: AnyEventQueue {
     package var items = ContiguousArray<T>()
     package var wasRead = false
 
