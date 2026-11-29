@@ -23,9 +23,7 @@ Components are equatable and hashable.
 *reads and updates on world state*
 
 #### EventBus and Events
-*message queue for system communication*
->[!CAUTION]
-> not implemented
+*type erased event queue for system communication*
 
 #### Pseudorandom Number Generator (SplitMix64)
 *fast prng for seeding*
