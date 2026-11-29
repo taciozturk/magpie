@@ -6,12 +6,13 @@
 //
 
 public final class World {
-    package let clock = Clock()
-    package var lastRun: UInt64 = 0
     package let entities = EntityAllocator()
     package var stores: [ObjectIdentifier: any AnyComponentStore] = [:]
     package var commandBuffer = CommandBuffer()
     package let rng: Rng
+    package let clock = Clock()
+    package var lastRun: UInt64 = 0
+    package var tick: UInt64 = 0 // framecounter
 
     private init(_ seed: UInt64) {
 		rng = Rng(seed: seed)

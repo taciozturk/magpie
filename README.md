@@ -18,10 +18,9 @@ Components are equatable and hashable.
 
 #### Queries
 *parameter pack iteration(Swift 6.0+) *
-#### System Scheduler
 
->[!CAUTION]
-> not implemented
+#### System Scheduler
+*reads and updates on world state*
 
 #### EventBus and Events
 *message queue for system communication*
