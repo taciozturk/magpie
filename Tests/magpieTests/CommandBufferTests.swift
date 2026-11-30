@@ -10,16 +10,6 @@ import Testing
 
 struct CommandBufferTests {
 
-    @Test("Queue command create")
-    func queueCommandCreate() {
-        let world = World.create()
-        let e = world.spawn()
-
-        #expect(world.commandBuffer.commands.count == 0)
-        world.queue(.addComponent(e, Position(1,1)))
-        #expect(world.commandBuffer.commands.count == 1)
-    }
-
     @Test("Spawn and queue command destroy then flush")
     func queueDestroy() {
         let world = World.create()

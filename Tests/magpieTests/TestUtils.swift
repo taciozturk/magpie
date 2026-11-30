@@ -8,7 +8,7 @@
 import Testing
 @testable import magpie
 
-struct Position: Component {
+struct Position: Component, Equatable, Hashable {
     var value: Vec2
 
     init(_ x: Float, _ y: Float) {
@@ -16,7 +16,7 @@ struct Position: Component {
     }
 }
 
-struct Velocity: Component {
+struct Velocity: Component, Equatable, Hashable {
     var value: Vec2
 
     init(_ x: Float, _ y: Float) {
@@ -24,7 +24,7 @@ struct Velocity: Component {
     }
 }
 
-struct Health: Component {
+struct Health: Component, Equatable, Hashable {
     var value: Int
 
     init(_ value: Int) {
@@ -33,4 +33,4 @@ struct Health: Component {
 }
 
 // empty marker component
-struct Dead: Component {}
+struct Dead: Component, Equatable, Hashable {}
