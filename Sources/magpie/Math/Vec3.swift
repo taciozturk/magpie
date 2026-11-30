@@ -142,7 +142,7 @@ public struct Vec3: Equatable, Hashable, Codable, Sendable {
     public func cross(_ other: Vec3) -> Vec3 {
         Vec3(
             x: (self.y * other.z) - (self.z * other.y),
-            y: (self.z * other.x) - (self.x * other.y),
+            y: (self.z * other.x) - (self.x * other.z),
             z: (self.x * other.y) - (self.y * other.x)
         )
     }
