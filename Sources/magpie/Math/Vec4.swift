@@ -27,6 +27,8 @@ public struct Vec4: Equatable, Hashable, Codable, Sendable {
         return copy
     }
 
+    public init() {}
+
     public init(x: Float, y: Float, z: Float, w: Float) {
         self.x = x
         self.y = y
