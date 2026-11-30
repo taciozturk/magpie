@@ -7,6 +7,7 @@
 
 import Testing
 @testable import magpie
+@testable import magpieMath
 
 struct RngTests {
 

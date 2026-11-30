@@ -4,6 +4,7 @@
 //
 //  Created by Taci Öztürk on 25.11.2026.
 //
+import magpieMath
 
 public final class World {
     package let entities = EntityAllocator()
