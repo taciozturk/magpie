@@ -26,6 +26,10 @@ struct Velocity: Component {
 
 struct Health: Component {
     var value: Int
+
+    init(_ value: Int) {
+        self.value = value
+    }
 }
 
 // empty marker component
