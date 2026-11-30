@@ -23,14 +23,14 @@ public final class Clock {
 }
 
 public final class ComponentStore<T: Component>: AnyComponentStore {
-	package var components: ContiguousArray<T> = []
+    package var components: ContiguousArray<T> = []
     package var changed: ContiguousArray<UInt64> = []
     package var entities: ContiguousArray<Entity> = []
     package var sparse: ContiguousArray<UInt32> = []
     package var clock: Clock // worlds change tick, needs passing
 
     package init(clock: Clock) {
-    	self.clock = clock
+        self.clock = clock
     }
 
     package func add(_ entity: Entity, _ component: T) {

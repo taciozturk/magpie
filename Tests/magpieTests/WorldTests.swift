@@ -44,7 +44,7 @@ struct WorldTests {
         world.queue(.addComponent(e, Position(1, 1)))
         world.queue(.addComponent(e, Velocity(2, 3)))
         world.flush()
-		
+
         #expect(posStore.has(e), "Position store does not have the entity")
         #expect(velStore.has(e), "Velocity store does not have the entity")
 

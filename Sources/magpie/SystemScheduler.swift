@@ -35,7 +35,7 @@ public final class Scheduler {
     }
 
     public func add<N: SystemName>(_ name: N, _ run: @escaping SystemFn) {
-		let id = AnyHashable(name)
+        let id = AnyHashable(name)
         precondition(!systems.contains { $0.id == id }, "system added twice: \(name.label)")
         systems.append(System(id: id, name: name.label, run: run))
     }

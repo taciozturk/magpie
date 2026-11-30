@@ -18,7 +18,7 @@ public final class World {
 
 
     private init(_ seed: UInt64) {
-		rng = Rng(seed: seed)
+        rng = Rng(seed: seed)
     }
 
     public static func create(seed: UInt64 = 3342) -> World {
@@ -34,9 +34,9 @@ public final class World {
         return entities.isAlive(entity)
     }
 
-//    public func has<C: Component>(_ entity: Entity, _ componentType: C.Type) -> Bool {
-//        return store(of: C.self).has(entity)
-//    }
+    //    public func has<C: Component>(_ entity: Entity, _ componentType: C.Type) -> Bool {
+    //        return store(of: C.self).has(entity)
+    //    }
 
     @discardableResult
     public func register<T: Component>(storeOf componentType: T.Type) -> ComponentStore<T> {
@@ -57,6 +57,9 @@ public final class World {
     }
 
     public func queue(_ command: Command) {
+        if case .addComponent(_, let c) = command {
+            precondition(stores[ObjectIdentifier(type(of: c))] != nil, "component not registered: \(type(of: c))")
+        }
         commandBuffer.queue(command)
     }
 
