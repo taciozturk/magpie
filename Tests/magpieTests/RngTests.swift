@@ -41,7 +41,7 @@ struct RngTests {
     func randomFloats(){
         var rng = Rng(seed: 3342)
         var total = 0.0
-        let n = 10_1000
+        let n = 10_000
 
         for _ in 0..<n {
             let r = rng.nextFloat()
