@@ -79,6 +79,11 @@ public final class World {
         commandBuffer.clear()
     }
 
+    public func endFrame() {
+        events.clear()
+        tick += 1
+    }
+
     private func addComponent<C: Component>(_ entity: Entity, _ component: C) {
         store(of: C.self).add(entity, component)
     }

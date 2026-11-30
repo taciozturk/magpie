@@ -51,7 +51,5 @@ public final class Scheduler {
         }
 
         world.lastRun = 0
-        world.events.clear()
-        world.tick += 1
     }
 }
