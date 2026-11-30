@@ -5,7 +5,7 @@
 //  Created by Taci Öztürk on 23.11.2026.
 //
 
-public struct Entity: Equatable, Hashable, Codable {
+public struct Entity: Equatable, Hashable, Codable, Sendable {
     public let id: UInt32
     public let generation: UInt32
 
@@ -16,7 +16,7 @@ public struct Entity: Equatable, Hashable, Codable {
 }
 
 
-public final class EntityAllocator {
+package final class EntityAllocator {
     package var generations: ContiguousArray<UInt32> = []
     package var freeList: ContiguousArray<UInt32> = []
 

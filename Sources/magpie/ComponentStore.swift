@@ -18,13 +18,13 @@ package protocol AnyComponentStore: AnyObject {
     func changed(_ entity: Entity, since: UInt64) -> Bool
 }
 
-public final class Clock {
+package final class Clock {
     package var now: UInt64 = 1
 }
 
 public final class ComponentStore<T: Component>: AnyComponentStore {
     package var components: ContiguousArray<T> = []
-    package var changed: ContiguousArray<UInt64> = []
+    package var stamps: ContiguousArray<UInt64> = [] // changed stamps
     package var entities: ContiguousArray<Entity> = []
     package var sparse: ContiguousArray<UInt32> = []
     package var clock: Clock // worlds change tick, needs passing
@@ -44,13 +44,13 @@ public final class ComponentStore<T: Component>: AnyComponentStore {
         if slot != INVALID_SLOT {
             assert(entities[Int(slot)] == entity, "stale entity still owns a component slot")
             components[Int(slot)] = component
-            changed[Int(slot)] = clock.now
+            stamps[Int(slot)] = clock.now
             return
         }
 
         sparse[id] = UInt32(entities.count)
         components.append(component)
-        changed.append(clock.now)
+        stamps.append(clock.now)
         entities.append(entity)
     }
 
@@ -79,7 +79,7 @@ public final class ComponentStore<T: Component>: AnyComponentStore {
     public func modify(_ entity: Entity, _ body: (inout T) -> Void) {
         guard has(entity) else { return }
         let slot = Int(sparse[Int(entity.id)])
-        changed[slot] = clock.now
+        stamps[slot] = clock.now
         body(&components[slot])
     }
 
@@ -109,18 +109,18 @@ public final class ComponentStore<T: Component>: AnyComponentStore {
         if slot != last {
             entities[slot] = entities[last]
             components[slot] = components[last]
-            changed[slot] = changed[last]
+            stamps[slot] = stamps[last]
             sparse[Int(entities[slot].id)] = UInt32(slot) // swap the index of last with the index of removed slot
         }
 
         entities.removeLast()
         components.removeLast()
-        changed.removeLast()
+        stamps.removeLast()
         sparse[id] = INVALID_SLOT
     }
 
     package func changed(_ entity: Entity, since: UInt64) -> Bool {
-        has(entity) && changed[Int(sparse[Int(entity.id)])] > since
+        has(entity) && stamps[Int(sparse[Int(entity.id)])] > since
     }
 
 }

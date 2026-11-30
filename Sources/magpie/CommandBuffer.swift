@@ -15,7 +15,7 @@ public enum Command {
     }
 }
 
-public struct CommandBuffer {
+package struct CommandBuffer {
     package private(set) var commands = ContiguousArray<Command>()
 
     package mutating func queue(_ command: Command) {

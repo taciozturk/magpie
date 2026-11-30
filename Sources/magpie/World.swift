@@ -11,8 +11,8 @@ public final class World {
     package var commandBuffer = CommandBuffer()
     package let clock = Clock()
     package var lastRun: UInt64 = 0
-    package var tick: UInt64 = 0 // framecounter
 
+    public package(set) var tick: UInt64 = 0 // framecounter
     public var rng: Rng
     public let events = EventBus()
 
@@ -33,10 +33,6 @@ public final class World {
     public func isAlive(_ entity: Entity) -> Bool {
         return entities.isAlive(entity)
     }
-
-    //    public func has<C: Component>(_ entity: Entity, _ componentType: C.Type) -> Bool {
-    //        return store(of: C.self).has(entity)
-    //    }
 
     @discardableResult
     public func register<T: Component>(storeOf componentType: T.Type) -> ComponentStore<T> {
