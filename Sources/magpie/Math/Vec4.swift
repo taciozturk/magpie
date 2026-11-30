@@ -137,7 +137,7 @@ public struct Vec4: Equatable, Hashable, Codable, Sendable {
         let lengthsProduct = self.length * other.length
         guard lengthsProduct > 0 else { return 0 }
         let cosTheta = dotProduct / lengthsProduct
-        return acos(cosTheta)
+        return acos(max(-1, min(1, cosTheta)))
     }
 
 }
