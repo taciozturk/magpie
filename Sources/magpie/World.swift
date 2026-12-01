@@ -10,6 +10,7 @@ public final class World {
     package let entities = EntityAllocator()
     package var stores: [ObjectIdentifier: any AnyComponentStore] = [:]
     package var commandBuffer = CommandBuffer()
+    package var resources = ResourceRegistry()
     package let clock = Clock()
     package var lastRun: UInt64 = 0
 
@@ -80,6 +81,15 @@ public final class World {
         lastRun = 0
         events.clear()
         tick += 1
+    }
+
+    @discardableResult
+    public func insert<T: Resource>(_ value: T) -> ResourceBox<T> {
+        resources.insert(value)
+    }
+
+    public func resource<T: Resource>(of resourceType: T.Type) -> ResourceBox<T> {
+        resources.get(of: resourceType)
     }
 
     private func addComponent<C: Component>(_ entity: Entity, _ component: C) {

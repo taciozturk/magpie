@@ -16,10 +16,13 @@ package final class EventQueue<T: Event>: AnyEventQueue {
     package var previous = ContiguousArray<T>()
 
 
+
     package func emit(_ event: T) {
         current.append(event)
     }
 
+    // double buffering causes events to be read after 1 frame pass.
+    // this means events cannot be read by other events in the same world tick.
     package func read() -> ContiguousArray<T> {
         return previous
     }
