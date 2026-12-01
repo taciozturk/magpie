@@ -8,7 +8,7 @@
 public protocol Resource {}
 
 public class ResourceBox<T: Resource> {
-    let value: T
+    public var value: T
 
     public init(_ value: T) {
         self.value = value
