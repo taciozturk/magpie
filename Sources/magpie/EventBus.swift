@@ -12,22 +12,21 @@ package protocol AnyEventQueue: AnyObject {
 }
 
 package final class EventQueue<T: Event>: AnyEventQueue {
-    package var items = ContiguousArray<T>()
-    package var wasRead = false
+    package var current = ContiguousArray<T>()
+    package var previous = ContiguousArray<T>()
+
 
     package func emit(_ event: T) {
-        precondition(!wasRead, "event emitted after a system read this type on this tick, fix the system order!!!")
-        items.append(event)
+        current.append(event)
     }
 
     package func read() -> ContiguousArray<T> {
-        wasRead = true
-        return items
+        return previous
     }
 
     package func reset() {
-        items.removeAll(keepingCapacity: true)
-        wasRead = false
+        previous.removeAll(keepingCapacity: true)
+        swap(&previous, &current)
     }
 
 }
