@@ -77,6 +77,7 @@ public final class World {
     }
 
     public func endFrame() {
+        lastRun = 0
         events.clear()
         tick += 1
     }
